@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>순천시 읍면동별 경로당 현황</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white rounded-xl shadow-2xl p-6 md:p-10 w-full max-w-4xl mx-auto">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-center text-gray-900 mb-2">순천시 읍면동별 경로당 현황</h1>
+        <p class="text-base md:text-lg text-center text-gray-600 mb-8">2021년 기준 경로당 수</p>
+        <div class="relative h-[60vh]">
+            <canvas id="seniorCenterChart"></canvas>
+        </div>
+        <div class="mt-8 text-center text-gray-600">
+            <p class="text-sm">※ 2021년 기사를 바탕으로 작성된 데이터입니다. 현재와 다를 수 있습니다.</p>
+        </div>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        window.onload = function() {
+            // 순천시 읍면동별 경로당 수 데이터 (2021년 기준)
+            const seniorCenterData = {
+                '승주읍': 44,
+                '해룡면': 59,
+                '별량면': 57,
+                '낙안면': 41,
+                '외서면': 20,
+                '송광면': 27,
+                '주암면': 43,
+                '상사면': 21,
+                '황전면': 30,
+                '월등면': 18,
+                '서면': 45,
+                '왕조1동': 18,
+                '왕조2동': 16,
+                '도사동': 19,
+                '덕연동': 21,
+                '조곡동': 12,
+                '풍덕동': 12,
+                '남제동': 10,
+                '저전동': 9,
+                '장천동': 10,
+                '중앙동': 11,
+                '향동': 11,
+                '매곡동': 15,
+                '삼산동': 12
+            };
+
+            const labels = Object.keys(seniorCenterData);
+            const data = Object.values(seniorCenterData);
+
+            const ctx = document.getElementById('seniorCenterChart').getContext('2d');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '경로당 수',
+                        data: data,
+                        backgroundColor: '#60a5fa', // 옅은 파란색
+                        borderColor: '#2563eb', // 진한 파란색
+                        borderWidth: 1,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '경로당 수 (개)',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                maxRotation: 45,
+                                minRotation: 45
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + '개';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
